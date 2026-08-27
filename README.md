@@ -56,15 +56,18 @@ cd google-drive-tree-exporter
 
 ### 🛠 2. Setup clasp Configuration
 
-#### Step 1: Copy the config template
+#### Step 1: Create a Google Spreadsheet
 
-```bash
-cp .clasp.template.json .clasp.json
-```
+1. Create a Google Drive Spreadsheet, this is the sheet where your Drive tree will populate.
+2. Rename the `Sheet1` tab to `Drive Tree Export`
 
-#### Step 2: Add Your Google Apps Script Project ID
+#### Step 2: Create a Google Apps Script Project and Retrive the Script ID
 
-In `.clasp.json`, replace:
+- In the menu bar of the Spreadsheet, go to **Extensions > Apps Script** to initialize a new Apps Script Project. - Name it `Drive Tree Export`, or something similar.
+- Go to the **Project Settings** (Cog Icon) in the left sidebar of your Apps Script Project
+- Copy the **Script ID**
+
+In `.clasp.json`, replace `YOUR_SCRIPT_ID_HERE` with the `scriptId` preserving the quotations:
 
 ```json
 {
@@ -72,11 +75,6 @@ In `.clasp.json`, replace:
   "rootDir": "./"
 }
 ```
-
-Get your `scriptId` from:
-- Open your script project
-- Go to: **Extensions > Apps Script > Project Settings**
-- Copy the **Script ID**
 
 ---
 
@@ -90,6 +88,14 @@ const sheetId = "YOUR_SHEET_ID_HERE";
 ```
 
 > 📝 Tip: You can find the `folderId` and `sheetId` in the URL of your Drive folder or spreadsheet.
+
+When you open the folder in your browser, copy the URL and the `folderId` is found here:
+
+> https://drive.google.com/drive/u/5/folders/**[folderId]**
+
+When you open the sheet in your browser, copy the URL and the `sheetId` is found here:
+
+> https://docs.google.com/spreadsheets/d/**[sheetId]**/edit?gid=0#gid=0
 
 ---
 
@@ -107,14 +113,19 @@ Then open the Apps Script editor:
 clasp open
 ```
 
-Run the `onOpen` function once manually to initialize the menu.
+Return to the Apps Script Project in your browser. In the _Editor_ tab, ensure the `onOpen` function is selected in the top bar and hit Run once manually to initialize the menu. You'll be prompted to authorize the scopes of the project with the Google Authorization dialog. Authorize using the Google Account which has access to the folder and the sheet you just created. Note the execution log at the bottom, if everything was setup and authorized successfully, you'll see two entries appear that look like the following:
+
+> 10:34:14 AM Notice Execution started
+> 10:34:15 AM Notice Execution completed
+
+If you see an error, note the error ensure you've set everything up as detailed above. File an [issue](https://github.com/pkmangukiya/Google-Drive-Tree-Exporter/issues) detailing what troubleshooting you've done, and the error messages if you have recurring difficulty.
 
 ---
 
 ### 📄 5. Use the Tool
 
 1. Open the connected Google Spreadsheet.
-2. You’ll see a new menu: `📂 Drive Tools`
+2. You’ll see a new menu in the top bar: `📂 Drive Tools`
 3. Use:
    - ▶ **Start Export** to begin scanning
    - ⏵ **Resume Export** to continue paused jobs
@@ -149,15 +160,15 @@ To keep sensitive data safe:
 
 ## 🧾 Output Columns
 
-| Column          | Description                                      |
-|----------------|--------------------------------------------------|
-| Name            | File or folder name, shown in tree format        |
-| Type            | Folder / File / Tab                              |
-| File Type       | Google Doc, Sheet, PDF, etc.                     |
-| Last Modified   | Last modified timestamp                          |
-| Modified By     | Owner of the file                                |
-| Link            | Clickable hyperlink to the file/folder           |
-| Parent Folder   | The direct parent folder's name                  |
+| Column        | Description                               |
+| ------------- | ----------------------------------------- |
+| Name          | File or folder name, shown in tree format |
+| Type          | Folder / File / Tab                       |
+| File Type     | Google Doc, Sheet, PDF, etc.              |
+| Last Modified | Last modified timestamp                   |
+| Modified By   | Owner of the file                         |
+| Link          | Clickable hyperlink to the file/folder    |
+| Parent Folder | The direct parent folder's name           |
 
 ---
 
